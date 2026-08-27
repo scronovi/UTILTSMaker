@@ -5,7 +5,7 @@
   },
   "projects": {
     "E:\\Programming\\C#\\UTILTSMaker\\UTILTSMaker.csproj": {
-      "version": "1.0.1",
+      "version": "1.2.0",
       "restore": {
         "projectUniqueName": "E:\\Programming\\C#\\UTILTSMaker\\UTILTSMaker.csproj",
         "projectName": "UTILTSMaker",
@@ -23,7 +23,8 @@
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net10.0-windows7.0": {
+          "net10.0-windows": {
+            "framework": "net10.0-windows7.0",
             "targetAlias": "net10.0-windows",
             "projectReferences": {}
           }
@@ -41,7 +42,8 @@
         "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
-        "net10.0-windows7.0": {
+        "net10.0-windows": {
+          "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "imports": [
             "net461",

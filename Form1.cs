@@ -70,6 +70,12 @@ public partial class Form1 : Form
     {
         timeSeries1.Checked = false;
         kvartsvarden_Checkbox.Checked = false;
+        kvartsvarden_Checkbox.Checked = false;
+    }
+    private void kvartsvarden_Checkbox_CheckedChanged(object sender, EventArgs e)
+    {
+        timeSeries1.Checked = false;
+        timeSeries15.Checked = false;
     }
 
     private void consumtionAp_CheckedChanged(object sender, EventArgs e)
@@ -156,10 +162,10 @@ public partial class Form1 : Form
         {
             for (int i = 0; i < valuesArray.Length; i++)
             {
-                int seq = i;
+                int seq = i + 1;
                 string value = valuesArray[i].Trim().Replace(',', '.');
                 qtyLines.AppendLine($"SEQ++{seq}'");
-                qtyLines.AppendLine($"QTY+220:{value}'");
+                qtyLines.AppendLine($"QTY+136:{value}'");
             }
         }
 
@@ -232,13 +238,13 @@ public partial class Form1 : Form
         content_timeSeries15 = AddLineCountAsLastLine(content_timeSeries15, uniqueId);
         content_timeSeries1 = AddLineCountAsLastLine(content_timeSeries1, uniqueId);
         
-        if (timeSeries15.Checked && !timeSeries1.Checked)
+        if (timeSeries15.Checked)
         {
             File.WriteAllText(path, content_timeSeries15);
-        }else if (timeSeries1.Checked && !timeSeries15.Checked)
+        }else if (timeSeries1.Checked)
         {
             File.WriteAllText(path, content_timeSeries1);
-        }else if (kvartsvarden_Checkbox.Checked && !timeSeries15.Checked && !timeSeries1.Checked)
+        }else if (kvartsvarden_Checkbox.Checked)
         {
             File.WriteAllText(path, content_timeSeries15);
         }
@@ -280,4 +286,5 @@ public partial class Form1 : Form
     {
         UpdateMeteringTotal();
     }
+    
 }

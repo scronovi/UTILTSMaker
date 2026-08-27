@@ -309,6 +309,7 @@ partial class Form1
         kvartsvarden_Checkbox.TabIndex = 12;
         kvartsvarden_Checkbox.Text = "Kvartsvärden";
         kvartsvarden_Checkbox.UseVisualStyleBackColor = true;
+        kvartsvarden_Checkbox.CheckedChanged += kvartsvarden_Checkbox_CheckedChanged;
         // 
         // meterNumberTextBox
         // 

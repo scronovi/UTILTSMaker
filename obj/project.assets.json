@@ -11,7 +11,7 @@
     "C:\\Users\\timde\\.nuget\\packages\\": {}
   },
   "project": {
-    "version": "1.0.1",
+    "version": "1.2.0",
     "restore": {
       "projectUniqueName": "E:\\Programming\\C#\\UTILTSMaker\\UTILTSMaker.csproj",
       "projectName": "UTILTSMaker",
@@ -30,6 +30,7 @@
       },
       "frameworks": {
         "net10.0-windows7.0": {
+          "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
           "projectReferences": {}
         }
@@ -48,6 +49,7 @@
     },
     "frameworks": {
       "net10.0-windows7.0": {
+        "framework": "net10.0-windows7.0",
         "targetAlias": "net10.0-windows",
         "imports": [
           "net461",
