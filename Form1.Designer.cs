@@ -29,6 +29,7 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
+        components = new System.ComponentModel.Container();
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
         inputBox = new System.Windows.Forms.TextBox();
         uniqueIdTextBox = new System.Windows.Forms.TextBox();
@@ -61,6 +62,7 @@ partial class Form1
         kvartsvarden_Checkbox = new System.Windows.Forms.CheckBox();
         meterNumberTextBox = new System.Windows.Forms.TextBox();
         meterNumberLabel = new System.Windows.Forms.Label();
+        toolTip1 = new System.Windows.Forms.ToolTip(components);
         SuspendLayout();
         // 
         // inputBox
@@ -69,6 +71,7 @@ partial class Form1
         inputBox.Multiline = true;
         inputBox.Name = "inputBox";
         inputBox.PlaceholderText = "Input values..";
+        inputBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
         inputBox.Size = new System.Drawing.Size(336, 731);
         inputBox.TabIndex = 0;
         // 
@@ -139,6 +142,7 @@ partial class Form1
         timeSeries15.Size = new System.Drawing.Size(100, 21);
         timeSeries15.TabIndex = 11;
         timeSeries15.Text = "Timvärden";
+        toolTip1.SetToolTip(timeSeries15, "Gör om till kvartsvärden (lägger till 3 kvartar med 0kWh förbrukning)");
         timeSeries15.UseVisualStyleBackColor = true;
         timeSeries15.CheckedChanged += timeSeries15_CheckedChanged;
         // 
@@ -164,7 +168,7 @@ partial class Form1
         // 
         // netOwnerLabel
         // 
-        netOwnerLabel.Location = new System.Drawing.Point(363, 226);
+        netOwnerLabel.Location = new System.Drawing.Point(363, 244);
         netOwnerLabel.Name = "netOwnerLabel";
         netOwnerLabel.Size = new System.Drawing.Size(404, 23);
         netOwnerLabel.TabIndex = 15;
@@ -172,7 +176,7 @@ partial class Form1
         // 
         // netIdTextBox
         // 
-        netIdTextBox.Location = new System.Drawing.Point(363, 254);
+        netIdTextBox.Location = new System.Drawing.Point(363, 272);
         netIdTextBox.Name = "netIdTextBox";
         netIdTextBox.PlaceholderText = "e.g. \"49100\"";
         netIdTextBox.Size = new System.Drawing.Size(403, 23);
@@ -180,7 +184,7 @@ partial class Form1
         // 
         // netAreaTextBox
         // 
-        netAreaTextBox.Location = new System.Drawing.Point(363, 308);
+        netAreaTextBox.Location = new System.Drawing.Point(363, 326);
         netAreaTextBox.Name = "netAreaTextBox";
         netAreaTextBox.PlaceholderText = "e.g. \"UMO\"";
         netAreaTextBox.Size = new System.Drawing.Size(403, 23);
@@ -188,7 +192,7 @@ partial class Form1
         // 
         // netAreaLabel
         // 
-        netAreaLabel.Location = new System.Drawing.Point(363, 280);
+        netAreaLabel.Location = new System.Drawing.Point(363, 298);
         netAreaLabel.Name = "netAreaLabel";
         netAreaLabel.Size = new System.Drawing.Size(404, 23);
         netAreaLabel.TabIndex = 17;
@@ -231,7 +235,7 @@ partial class Form1
         // 
         // accountingPointTextBox
         // 
-        accountingPointTextBox.Location = new System.Drawing.Point(363, 362);
+        accountingPointTextBox.Location = new System.Drawing.Point(363, 380);
         accountingPointTextBox.Name = "accountingPointTextBox";
         accountingPointTextBox.PlaceholderText = "e.g. \"735999111222333444\"";
         accountingPointTextBox.Size = new System.Drawing.Size(403, 23);
@@ -239,7 +243,7 @@ partial class Form1
         // 
         // accountPointIdLabel
         // 
-        accountPointIdLabel.Location = new System.Drawing.Point(363, 334);
+        accountPointIdLabel.Location = new System.Drawing.Point(363, 352);
         accountPointIdLabel.Name = "accountPointIdLabel";
         accountPointIdLabel.Size = new System.Drawing.Size(404, 23);
         accountPointIdLabel.TabIndex = 24;
@@ -247,7 +251,7 @@ partial class Form1
         // 
         // documentTimeFromNetTextBox
         // 
-        documentTimeFromNetTextBox.Location = new System.Drawing.Point(363, 416);
+        documentTimeFromNetTextBox.Location = new System.Drawing.Point(363, 434);
         documentTimeFromNetTextBox.Name = "documentTimeFromNetTextBox";
         documentTimeFromNetTextBox.PlaceholderText = "e.g. \"202605250945\" (yyyyMMddHHmm)";
         documentTimeFromNetTextBox.Size = new System.Drawing.Size(403, 23);
@@ -255,7 +259,7 @@ partial class Form1
         // 
         // timeFromNetLabel
         // 
-        timeFromNetLabel.Location = new System.Drawing.Point(363, 388);
+        timeFromNetLabel.Location = new System.Drawing.Point(363, 406);
         timeFromNetLabel.Name = "timeFromNetLabel";
         timeFromNetLabel.Size = new System.Drawing.Size(404, 23);
         timeFromNetLabel.TabIndex = 26;
@@ -263,7 +267,7 @@ partial class Form1
         // 
         // meteringLabel
         // 
-        meteringLabel.Location = new System.Drawing.Point(363, 496);
+        meteringLabel.Location = new System.Drawing.Point(363, 514);
         meteringLabel.Name = "meteringLabel";
         meteringLabel.Size = new System.Drawing.Size(404, 23);
         meteringLabel.TabIndex = 30;
@@ -272,7 +276,7 @@ partial class Form1
         // 
         // meteringTo
         // 
-        meteringTo.Location = new System.Drawing.Point(575, 524);
+        meteringTo.Location = new System.Drawing.Point(575, 542);
         meteringTo.Name = "meteringTo";
         meteringTo.PlaceholderText = "mätarställning slut";
         meteringTo.Size = new System.Drawing.Size(191, 23);
@@ -282,7 +286,7 @@ partial class Form1
         // 
         // meteringFrom
         // 
-        meteringFrom.Location = new System.Drawing.Point(363, 524);
+        meteringFrom.Location = new System.Drawing.Point(363, 542);
         meteringFrom.Name = "meteringFrom";
         meteringFrom.PlaceholderText = "mätarställning start";
         meteringFrom.Size = new System.Drawing.Size(191, 23);
@@ -292,7 +296,7 @@ partial class Form1
         // 
         // meteringTotalBox
         // 
-        meteringTotalBox.Location = new System.Drawing.Point(363, 553);
+        meteringTotalBox.Location = new System.Drawing.Point(363, 571);
         meteringTotalBox.Name = "meteringTotalBox";
         meteringTotalBox.PlaceholderText = "total förbrukning";
         meteringTotalBox.ReadOnly = true;
@@ -308,12 +312,13 @@ partial class Form1
         kvartsvarden_Checkbox.Size = new System.Drawing.Size(100, 21);
         kvartsvarden_Checkbox.TabIndex = 12;
         kvartsvarden_Checkbox.Text = "Kvartsvärden";
+        toolTip1.SetToolTip(kvartsvarden_Checkbox, "Gör inte om något, välj denna om input är kvartsvärden ");
         kvartsvarden_Checkbox.UseVisualStyleBackColor = true;
         kvartsvarden_Checkbox.CheckedChanged += kvartsvarden_Checkbox_CheckedChanged;
         // 
         // meterNumberTextBox
         // 
-        meterNumberTextBox.Location = new System.Drawing.Point(363, 470);
+        meterNumberTextBox.Location = new System.Drawing.Point(363, 488);
         meterNumberTextBox.Name = "meterNumberTextBox";
         meterNumberTextBox.PlaceholderText = "mätarnummer";
         meterNumberTextBox.Size = new System.Drawing.Size(191, 23);
@@ -322,7 +327,7 @@ partial class Form1
         // 
         // meterNumberLabel
         // 
-        meterNumberLabel.Location = new System.Drawing.Point(363, 442);
+        meterNumberLabel.Location = new System.Drawing.Point(363, 460);
         meterNumberLabel.Name = "meterNumberLabel";
         meterNumberLabel.Size = new System.Drawing.Size(403, 23);
         meterNumberLabel.TabIndex = 33;
@@ -331,6 +336,7 @@ partial class Form1
         // 
         // Form1
         // 
+        BackColor = System.Drawing.SystemColors.Control;
         ClientSize = new System.Drawing.Size(794, 765);
         Controls.Add(meterNumberTextBox);
         Controls.Add(meterNumberLabel);
@@ -367,9 +373,12 @@ partial class Form1
         MaximizeBox = false;
         StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         Text = "UTILTSMaker";
+        TransparencyKey = System.Drawing.SystemColors.ActiveBorder;
         ResumeLayout(false);
         PerformLayout();
     }
+
+    private System.Windows.Forms.ToolTip toolTip1;
 
     private System.Windows.Forms.TextBox meterNumberTextBox;
     private System.Windows.Forms.Label meterNumberLabel;

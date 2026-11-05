@@ -14,3 +14,4 @@ E:\Programming\C#\UTILTSMaker\obj\Debug\net10.0-windows\UTILTSMaker.genruntimeco
 E:\Programming\C#\UTILTSMaker\obj\Debug\net10.0-windows\ref\UTILTSMaker.dll
 E:\Programming\C#\UTILTSMaker\obj\Debug\net10.0-windows\UTILTSMaker.Form1.resources
 E:\Programming\C#\UTILTSMaker\obj\Debug\net10.0-windows\UTILTSMaker.csproj.GenerateResource.cache
+E:\Programming\C#\UTILTSMaker\obj\Debug\net10.0-windows\UTILTSMaker.sourcelink.json

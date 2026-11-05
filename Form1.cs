@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.InteropServices.JavaScript;
 using System.Text;
 using System.Text.RegularExpressions;
+
 namespace UTILTSMaker;
 
 public partial class Form1 : Form
@@ -21,6 +22,7 @@ public partial class Form1 : Form
             return version.Split('+')[0];
         }
     }
+
     string uniqueIdProperty => uniqueIdTextBox.Text;
     string netAreaProperty => netAreaTextBox.Text;
     string netOwnerProperty => netIdTextBox.Text;
@@ -34,15 +36,15 @@ public partial class Form1 : Form
     string meteringToProperty => meteringTo.Text;
     string meteringTotal => meteringTotalBox.Text;
     string meterNumber => meterNumberTextBox.Text;
-    
+
     public Form1()
     {
         InitializeComponent();
-        
+
         Text = $"UTILTSMaker v{AppVersion}";
-        
+
         uniqueIdTextBox.Text = "SEAB" + DateTime.Now.ToString("yyyyMMdd");
-        
+
         dateFromPicker.Format = DateTimePickerFormat.Custom;
         dateFromPicker.CustomFormat = "yyyy-MM-dd HH:mm";
         dateFromPicker.ShowUpDown = false;
@@ -50,9 +52,8 @@ public partial class Form1 : Form
         dateToPicker.Format = DateTimePickerFormat.Custom;
         dateToPicker.CustomFormat = "yyyy-MM-dd HH:mm";
         dateToPicker.ShowUpDown = false;
-
     }
-   
+
     private void timeSeries1_CheckedChanged(object sender, EventArgs e)
     {
         timeSeries15.Checked = false;
@@ -72,6 +73,7 @@ public partial class Form1 : Form
         kvartsvarden_Checkbox.Checked = false;
         kvartsvarden_Checkbox.Checked = false;
     }
+
     private void kvartsvarden_Checkbox_CheckedChanged(object sender, EventArgs e)
     {
         timeSeries1.Checked = false;
@@ -81,36 +83,51 @@ public partial class Form1 : Form
     private void consumtionAp_CheckedChanged(object sender, EventArgs e)
     {
         productionAp.Checked = false;
+        consumtionAp.BackColor = Color.White;
+        productionAp.BackColor = Color.White;
     }
 
     private void productionAp_CheckedChanged(object sender, EventArgs e)
-    { 
+    {
         consumtionAp.Checked = false;
+        productionAp.BackColor = Color.White;
+        consumtionAp.BackColor = Color.White;
     }
 
     private void createFileButton_Click(object sender, EventArgs e)
     {
-        string path = outputPathTextBox.Text;
-
-        if (path == "")
+        if (consumtionAp.Checked == false && productionAp.Checked == false)
         {
-            MessageBox.Show("Välj en utdata-katalog");
+            MessageBox.Show("Välj ett av följande: Konsumtion eller Produktion");
+            consumtionAp.BackColor = Color.Red;
+            productionAp.BackColor = Color.Red;
         }
         else
         {
-            createTextFile(uniqueIdProperty, netAreaProperty, netOwnerProperty, path, dateToProperty, dateFromProperty, accountPointIDProperty, timeNowProperty, documentTimeProperty, meteringToProperty, meteringFromProperty, meteringTotal, timeNowFormatProperty, meterNumber);
-            MessageBox.Show("Filen har skapats!");
-            outputPathTextBox.Text = "";
+            string path = outputPathTextBox.Text;
+
+            if (path == "")
+            {
+                MessageBox.Show("Välj en utdata-katalog");
+            }
+            else
+            {
+                createTextFile(uniqueIdProperty, netAreaProperty, netOwnerProperty, path, dateToProperty,
+                    dateFromProperty, accountPointIDProperty, timeNowProperty, documentTimeProperty, meteringToProperty,
+                    meteringFromProperty, meteringTotal, timeNowFormatProperty, meterNumber);
+                MessageBox.Show("Filen har skapats!");
+                outputPathTextBox.Text = "";
+            }
         }
     }
 
     private void outputPathButton_Click(object sender, EventArgs e)
     {
-
-        saveFileDialog1.FileName = $"UTILTS-E66-{uniqueIdProperty}-{accountPointIDProperty}-{netAreaProperty}-{netOwnerProperty}.uts";
+        saveFileDialog1.FileName =
+            $"UTILTS-E66-{uniqueIdProperty}-{accountPointIDProperty}-{netAreaProperty}-{netOwnerProperty}.uts";
         saveFileDialog1.DefaultExt = "uts";
         saveFileDialog1.AddExtension = true;
-        
+
         if (saveFileDialog1.ShowDialog() == DialogResult.OK)
         {
             outputPathTextBox.Text = saveFileDialog1.FileName;
@@ -119,25 +136,27 @@ public partial class Form1 : Form
 
     private void uniqueIdTextBox_TextChanged(object sender, EventArgs e)
     {
-        
     }
 
-    private void createTextFile(string uniqueId, string netArea, string netOwner, string path, string dateTo, string dateFrom, string accountPoint, string timeNow, string documentTime, string meteringTo, string meteringFrom, string meteringTotal, string timeNowFormat, string meterNumber)
+    private void createTextFile(string uniqueId, string netArea, string netOwner, string path, string dateTo,
+        string dateFrom, string accountPoint, string timeNow, string documentTime, string meteringTo,
+        string meteringFrom, string meteringTotal, string timeNowFormat, string meterNumber)
     {
         string metering = "";
         if (consumtionAp.Checked)
         {
             metering = "E17";
-        }else if (productionAp.Checked)
+        }
+        else if (productionAp.Checked)
         {
             metering = "E18";
         }
 
         string values = inputBox.Text.Trim();
         string[] valuesArray = values.Split(
-            new[] { '\r', '\n', '\t'},
+            new[] { '\r', '\n', '\t' },
             StringSplitOptions.RemoveEmptyEntries
-            );
+        );
         StringBuilder qtyLines = new StringBuilder();
         if (timeSeries15.Checked)
         {
@@ -173,6 +192,7 @@ public partial class Form1 : Form
         {
             documentTime = timeNow;
         }
+
         string content_timeSeries15 = $"""
                                        UNA:+.? '
                                        UNB+UNOC:3+{netOwner}:ZZ+49100:ZZ+{timeNowFormat}+{uniqueId}++23-DDQ-E66-T++1'
@@ -237,14 +257,16 @@ public partial class Form1 : Form
                                       """;
         content_timeSeries15 = AddLineCountAsLastLine(content_timeSeries15, uniqueId);
         content_timeSeries1 = AddLineCountAsLastLine(content_timeSeries1, uniqueId);
-        
+
         if (timeSeries15.Checked)
         {
             File.WriteAllText(path, content_timeSeries15);
-        }else if (timeSeries1.Checked)
+        }
+        else if (timeSeries1.Checked)
         {
             File.WriteAllText(path, content_timeSeries1);
-        }else if (kvartsvarden_Checkbox.Checked)
+        }
+        else if (kvartsvarden_Checkbox.Checked)
         {
             File.WriteAllText(path, content_timeSeries15);
         }
@@ -252,8 +274,8 @@ public partial class Form1 : Form
         {
             MessageBox.Show("Välj en timserie");
         }
-        
     }
+
     private string AddLineCountAsLastLine(string content, string uniqueId)
     {
         int lineCount = content
@@ -262,6 +284,7 @@ public partial class Form1 : Form
 
         return content + $"UNT+{lineCount - 1}+1'{Environment.NewLine}" + $"UNZ+1+{uniqueId}'";
     }
+
     private void UpdateMeteringTotal()
     {
         if (decimal.TryParse(meteringFrom.Text.Replace(',', '.'), out decimal from) &&
@@ -274,7 +297,6 @@ public partial class Form1 : Form
         {
             meteringTotalBox.Text = "";
         }
-
     }
 
     private void meteringFrom_TextChanged(object sender, EventArgs e)
@@ -286,5 +308,4 @@ public partial class Form1 : Form
     {
         UpdateMeteringTotal();
     }
-    
 }
