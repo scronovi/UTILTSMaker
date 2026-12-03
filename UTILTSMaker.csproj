@@ -3,10 +3,12 @@
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
-    <!-- Added by winapp: default RuntimeIdentifier to current architecture when not specified. Only applies when not set via -r or Directory.Build.props. -->
-    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
-    <!-- Enables targets that generate package layout, required for running with winapp run or msix packaging -->
-    <EnableMsixTooling>true</EnableMsixTooling>
+        <WindowsPackageType>MSIX</WindowsPackageType>
+        <AppxManifest>Package.appxmanifest</AppxManifest>
+        <!-- Added by winapp: default RuntimeIdentifier to current architecture when not specified. Only applies when not set via -r or Directory.Build.props. -->
+        <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</RuntimeIdentifier>
+        <!-- Enables targets that generate package layout, required for running with winapp run or msix packaging -->
+        <EnableMsixTooling>true</EnableMsixTooling>
         <Nullable>enable</Nullable>
         <UseWindowsForms>true</UseWindowsForms>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -24,7 +26,12 @@
     </ItemGroup>
 
   <ItemGroup>
+    <Content Include=".github\workflows\build-msix.yml" />
     <Content Include="Assets\**\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="bin\" />
   </ItemGroup>
 
 </Project>
