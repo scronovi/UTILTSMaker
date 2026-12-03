@@ -1,0 +1,56 @@
+﻿
+name: Build UTILTSMaker MSIX
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Set up WinApp CLI
+        uses: microsoft/setup-WinAppCli@v0.1
+
+      - name: Restore and package application
+        shell: pwsh
+        env:
+          SIGNING_CERTIFICATE_BASE64: ${{ secrets.SIGNING_CERTIFICATE_BASE64 }}
+          SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          $certPath = Join-Path $env:RUNNER_TEMP "UTILTSMaker.pfx"
+
+          [IO.File]::WriteAllBytes(
+            $certPath,
+            [Convert]::FromBase64String($env:SIGNING_CERTIFICATE_BASE64)
+          )
+
+          New-Item -ItemType Directory -Force -Path ".\artifacts" | Out-Null
+
+          winapp package .\UTILTSMaker.csproj `
+            -c Release `
+            --arch x64 `
+            --cert "$certPath" `
+            --cert-password "$env:SIGNING_CERTIFICATE_PASSWORD" `
+            --output .\artifacts\UTILTSMaker.msix
+
+      - name: Upload MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UTILTSMaker-MSIX
+          path: artifacts/UTILTSMaker.msix
+          if-no-files-found: error
