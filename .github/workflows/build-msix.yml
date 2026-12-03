@@ -50,6 +50,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: |
+          # Allow us to handle non-zero native command exit codes ourselves
+          $PSNativeCommandUseErrorActionPreference = $false
+
           gh release view "v$env:APP_VERSION" --repo $env:GITHUB_REPOSITORY *> $null
           $releaseExists = ($LASTEXITCODE -eq 0)
 
