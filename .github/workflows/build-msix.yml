@@ -44,7 +44,7 @@ jobs:
           winapp package .\UTILTSMaker.csproj `
             -c Release `
             --arch x64 `
-            -p WindowsPackageType=MSIX`
+            -p "WindowsPackageType=MSIX" `
             --cert "$certPath" `
             --cert-password "$env:SIGNING_CERTIFICATE_PASSWORD" `
             --output .\artifacts\UTILTSMaker.msix
