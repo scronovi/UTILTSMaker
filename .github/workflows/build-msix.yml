@@ -51,10 +51,13 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: |
           gh release view "v$env:APP_VERSION" --repo $env:GITHUB_REPOSITORY *> $null
+          $releaseExists = ($LASTEXITCODE -eq 0)
 
-          if ($LASTEXITCODE -eq 0) {
+          if ($releaseExists) {
             throw "Release v$env:APP_VERSION already exists. Increment <Version> in UTILTSMaker.csproj before publishing."
           }
+
+          Write-Host "Release v$env:APP_VERSION does not exist. Proceeding with build."
           
       - name: Synchronize package manifest version
         shell: pwsh
