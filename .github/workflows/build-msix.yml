@@ -5,10 +5,12 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'UTILTSMaker.csproj'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -17,7 +19,61 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        
+      - name: Read application version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content ".\UTILTSMaker.csproj"
+          $version = $project.Project.PropertyGroup.Version |
+            Where-Object { $_ } |
+            Select-Object -First 1
+          
+          if (-not $version -or $version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Invalid application version: $version"
+          }
+          
+          $packageVersion = "$version.0"
+          $installerVersion = "$version.1"
+          
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "package_version=$packageVersion" >> $env:GITHUB_OUTPUT
+          "installer_version=$installerVersion" >> $env:GITHUB_OUTPUT
+          
+          Write-Host "Application version: $version"
+          Write-Host "Package version: $packageVersion"
+          Write-Host "Installer version: $installerVersion"
+          
+      - name: Check release version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release view "v$env:APP_VERSION" --repo $env:GITHUB_REPOSITORY *> $null
 
+          if ($LASTEXITCODE -eq 0) {
+            throw "Release v$env:APP_VERSION already exists. Increment <Version> in UTILTSMaker.csproj before publishing."
+          }
+          
+      - name: Synchronize package manifest version
+        shell: pwsh
+        env:
+          PACKAGE_VERSION: ${{ steps.version.outputs.package_version }}
+        run: |
+          [xml]$manifest = Get-Content ".\Package.appxmanifest"
+
+          $identity = $manifest.SelectSingleNode("//*[local-name()='Identity']")
+          if (-not $identity) {
+            throw "Could not find Package.Identity in Package.appxmanifest"
+          }
+
+          $identity.Version = $env:PACKAGE_VERSION
+
+          $manifest.Save((Resolve-Path ".\Package.appxmanifest"))
+
+          Write-Host "Updated package manifest to $env:PACKAGE_VERSION"
+          
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
         with:
@@ -55,3 +111,48 @@ jobs:
           name: UTILTSMaker-MSIX
           path: artifacts/UTILTSMaker.msix
           if-no-files-found: error
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: UTILTSMaker ${{ steps.version.outputs.version }}
+          body: |
+            Automated release of UTILTSMaker ${{ steps.version.outputs.version }}.
+          files: artifacts/UTILTSMaker.msix
+          fail_on_unmatched_files: true
+          
+      - name: Update App Installer manifest
+        shell: pwsh
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          PACKAGE_VERSION: ${{ steps.version.outputs.package_version }}
+          INSTALLER_VERSION: ${{ steps.version.outputs.installer_version }}
+        run: |
+          [xml]$installer = Get-Content ".\docs\UTILTSMaker.appinstaller"
+
+          $root = $installer.DocumentElement
+          $mainPackage = $installer.SelectSingleNode("//*[local-name()='MainPackage']")
+
+          if (-not $mainPackage) {
+            throw "Could not find MainPackage in App Installer manifest"
+          }
+
+          $root.SetAttribute("Version", $env:INSTALLER_VERSION)
+          $mainPackage.SetAttribute("Version", $env:PACKAGE_VERSION)
+
+          $releaseUrl = "https://github.com/scronovi/UTILTSMaker/releases/download/v$($env:APP_VERSION)/UTILTSMaker.msix"
+          $mainPackage.SetAttribute("Uri", $releaseUrl)
+
+          $installer.Save((Resolve-Path ".\docs\UTILTSMaker.appinstaller"))
+
+          Write-Host "Updated App Installer manifest:"
+          Write-Host "  Installer version: $env:INSTALLER_VERSION"
+          Write-Host "  Package version: $env:PACKAGE_VERSION"
+          Write-Host "  Release URL: $releaseUrl"
+          
+      - name: Commit updated manifests
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update manifests for v${{ steps.version.outputs.version }}"
+          file_pattern: Package.appxmanifest docs/UTILTSMaker.appinstaller
