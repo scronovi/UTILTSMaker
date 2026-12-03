@@ -39,6 +39,7 @@ public partial class Form1 : Form
 
     public Form1()
     {
+        //checkForUpdates({AppVersion);
         InitializeComponent();
 
         Text = $"UTILTSMaker v{AppVersion}";
@@ -52,6 +53,11 @@ public partial class Form1 : Form
         dateToPicker.Format = DateTimePickerFormat.Custom;
         dateToPicker.CustomFormat = "yyyy-MM-dd HH:mm";
         dateToPicker.ShowUpDown = false;
+    }
+
+    private void checkForUpdates(string s)
+    {
+        // Implement function to check for updates when app is started (check running appversion to github appversion, somehow)
     }
 
     private void timeSeries1_CheckedChanged(object sender, EventArgs e)

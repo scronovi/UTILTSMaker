@@ -1,0 +1,17 @@
+/bin/Release/UTILTSMaker.1_4_1.zip
+/obj/Debug/net10.0-windows/UTILTSMaker.sourcelink.json
+/obj/Release/net10.0-windows/UTILTSMaker.sourcelink.json
+/bin/Release/UTILTSMaker_1.3.0.zip
+
+# Development certificate
+UTILTSMaker.pfx
+/Package.appxmanifest
+/UTILTSMaker_1.0.0.0_x64.msix
+/UTILTSMaker.csproj.user
+/UTILTSMaker.pfx
+/UTILTSMaker.cer
+/obj/
+/bin/
+*.pfx
+*.msix
+*.msixbundle
