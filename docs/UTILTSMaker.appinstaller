@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <AppInstaller
     xmlns="http://schemas.microsoft.com/appx/appinstaller/2018"
-    Version="1.4.1.0"
+    Version="1.4.2.0"
     Uri="https://scronovi.github.io/UTILTSMaker/UTILTSMaker.appinstaller">
 
     <MainPackage
@@ -9,7 +9,7 @@
         Publisher="CN=UTILTSMaker"
         Version="1.4.2.0"
         ProcessorArchitecture="x64"
-        Uri="https://github.com/scronovi/UTILTSMaker/releases/download/v1.4.1/UTILTSMaker.msix" />
+        Uri="https://github.com/scronovi/UTILTSMaker/releases/download/v1.4.2/UTILTSMaker.msix" />
 
     <UpdateSettings>
         <OnLaunch HoursBetweenUpdateChecks="12" />
