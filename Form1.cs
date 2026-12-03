@@ -304,12 +304,10 @@ public partial class Form1 : Form
             meteringTotalBox.Text = "";
         }
     }
-
     private void meteringFrom_TextChanged(object sender, EventArgs e)
     {
         UpdateMeteringTotal();
     }
-
     private void meteringTo_TextChanged(object sender, EventArgs e)
     {
         UpdateMeteringTotal();
