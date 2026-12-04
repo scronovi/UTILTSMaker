@@ -1,0 +1,48 @@
+﻿
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #101114;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 35px;
+}
+
+.download-button {
+    display: inline-block;
+    padding: 14px 42px;
+
+    background: #ffffff;
+    color: #101114;
+
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.download-button:hover {
+    background: #d6d6d6;
+    transform: translateY(-2px);
+}
